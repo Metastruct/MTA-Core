@@ -989,8 +989,23 @@ if SERVER then
 		end)
 	end)
 
+	-- grenades, rockets and such don't always have their thrower as the owner
+	local function get_projectile_owner(ent)
+		local owner = ent:GetOwner()
+		if IsValid(owner) then return owner end
+
+		for _, name in ipairs({ "m_hThrower", "m_hOwner" }) do
+			owner = ent:GetInternalVariable(name)
+			if isentity(owner) and IsValid(owner) then return owner end
+		end
+	end
+
 	local function should_sound_hack(ent)
-		if whitelist[ent:GetClass()] then return true end
+		-- only the projectiles of MTA npcs and wanted players, everyone needs to hear the other ones
+		if whitelist[ent:GetClass()] then
+			ent = get_projectile_owner(ent) or ent
+		end
+
 		if ent:GetNWBool("MTANPC") then return true end
 		if ent:GetClass() == "meta_core" and ent.IsThrownCore then return true end
 
