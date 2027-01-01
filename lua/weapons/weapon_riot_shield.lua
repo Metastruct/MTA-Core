@@ -78,7 +78,7 @@ if SERVER then
 
 		local owner = self:GetOwner()
 		if not IsValid(owner) then return end
-		if IsValid(self.MTAShield) then return end
+		if IsValid(self.MTAShield) then return true end
 
 		self.MTAShield = ents.Create("mta_riot_shield")
 		self.MTAShield:SetPos(owner:WorldSpaceCenter())
@@ -93,6 +93,8 @@ if SERVER then
 			owner:SetRunSpeed(100)
 			owner:SetWalkSpeed(100)
 		end
+
+		return true -- allows lastinv
 	end
 
 	local function remove_shield(self)

@@ -113,6 +113,8 @@ end
 
 function SWEP:Deploy()
 	self:SetHoldType("rpg")
+
+	return true -- allows lastinv
 end
 
 if SERVER then

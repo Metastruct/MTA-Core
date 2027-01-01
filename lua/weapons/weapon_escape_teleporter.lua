@@ -38,6 +38,8 @@ end
 
 function SWEP:Deploy()
 	self:SetHoldType("slam")
+
+	return true -- allows lastinv
 end
 
 if SERVER then
