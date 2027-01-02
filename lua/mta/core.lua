@@ -498,7 +498,11 @@ if SERVER then
 
 					local hell_pos = landmark and landmark.get("hll") or nil
 					if hell_pos then
-						ply:SetPos(hell_pos)
+						if ply.SendToHell then
+							ply:SendToHell("the MTA")
+						else
+							ply:SetPos(hell_pos)
+						end
 						MTA.ChatPrint(ply, "Not enough money to pay the fee! To hell you go!")
 					end
 				end
